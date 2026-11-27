@@ -45,5 +45,9 @@ En `BookTest` (clases anidadas `ExposeRep` / `ExposeRep2`) se caracteriza el fal
 | [#13](https://github.com/pablojhdcoder/vvs-udc/issues/13) | getters categories / publishers |
 | [#14](https://github.com/pablojhdcoder/vvs-udc/issues/14) | setters Book |
 | [#15](https://github.com/pablojhdcoder/vvs-udc/issues/15) | `Author#getBooks` / `setBooks` |
+| [#19](https://github.com/pablojhdcoder/vvs-udc/issues/19) | `Publisher#getBooks` |
+| [#18](https://github.com/pablojhdcoder/vvs-udc/issues/18) | `Publisher#setBooks` |
+| [#21](https://github.com/pablojhdcoder/vvs-udc/issues/21) | `User#getRoles` |
+| [#20](https://github.com/pablojhdcoder/vvs-udc/issues/20) | constructor de `User` / `setRoles` |
 
-Pendientes (resto del equipo): misma familia en **Category**, **Publisher** y **User**.
+Pendientes (resto del equipo): misma familia en **Category**
