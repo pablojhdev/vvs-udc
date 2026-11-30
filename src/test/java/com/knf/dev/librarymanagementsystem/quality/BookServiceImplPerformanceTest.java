@@ -1,14 +1,12 @@
 package com.knf.dev.librarymanagementsystem.quality;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.knf.dev.librarymanagementsystem.entity.Book;
 import com.knf.dev.librarymanagementsystem.repository.BookRepository;
 import com.knf.dev.librarymanagementsystem.service.impl.BookServiceImpl;
-import etm.core.configuration.BasicEtmConfigurator;
-import etm.core.configuration.EtmManager;
+import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 import etm.core.monitor.EtmMonitor;
 import etm.core.monitor.EtmPoint;
 import etm.core.renderer.SimpleTextRenderer;
@@ -26,27 +24,17 @@ import org.springframework.data.domain.PageRequest;
 class BookServiceImplPerformanceTest {
 
   @Test
-  @DisplayName("JETM: findPaginated con listas crecientes aparece en el informe")
+  @DisplayName("findPaginated de 5000 libros en memoria queda por debajo del techo")
   void medirFindPaginatedConListasCrecientes() {
-    BasicEtmConfigurator.configure();
-    EtmMonitor monitor = EtmManager.getEtmMonitor();
-    monitor.start();
-    try {
-      medir(monitor, "findPaginated.n=100", 100, 50);
-      medir(monitor, "findPaginated.n=5000", 5000, 20);
+    EtmMonitor monitor = JetmSupport.monitor();
+    medir(monitor, "findPaginated.n=100", 100, 50);
+    medir(monitor, "findPaginated.n=5000", 5000, 20);
 
-      StringWriter buffer = new StringWriter();
-      monitor.render(new SimpleTextRenderer(buffer));
-      String report = buffer.toString();
+    StringWriter buffer = new StringWriter();
+    monitor.render(new SimpleTextRenderer(buffer));
+    System.out.println(buffer);
 
-      assertTrue(report.contains("findPaginated.n=100")
-          && report.contains("findPaginated.n=5000")
-          && report.contains("50")
-          && report.contains("20"));
-      System.out.println(report);
-    } finally {
-      monitor.stop();
-    }
+    JetmSupport.assertAverageBelow(monitor, "findPaginated.n=5000", JetmSupport.UNIDAD_MAX_MS);
   }
 
   private void medir(EtmMonitor monitor, String pointName, int books, int repetitions) {

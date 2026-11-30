@@ -1,6 +1,5 @@
 package com.knf.dev.librarymanagementsystem.quality;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -14,9 +13,8 @@ import com.knf.dev.librarymanagementsystem.entity.Role;
 import com.knf.dev.librarymanagementsystem.entity.User;
 import com.knf.dev.librarymanagementsystem.repository.UserRepository;
 import com.knf.dev.librarymanagementsystem.service.impl.UserServiceImpl;
+import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 
-import etm.core.configuration.BasicEtmConfigurator;
-import etm.core.configuration.EtmManager;
 import etm.core.monitor.EtmMonitor;
 import etm.core.monitor.EtmPoint;
 import etm.core.renderer.SimpleTextRenderer;
@@ -25,32 +23,15 @@ class UserServiceImplPerformanceTest {
 
   @Test
   void testMeasureLoadUserByUsernameWithGrowingRoles() {
-    try {
-      BasicEtmConfigurator.configure();
-    } catch (IllegalStateException alreadyConfigured) {
-    }
-    EtmMonitor monitor = EtmManager.getEtmMonitor();
-    boolean arrancadoAqui = false;
-    if (!monitor.isStarted()) {
-      monitor.start();
-      arrancadoAqui = true;
-    }
-    try {
-      measure(monitor, "user.loadUserByUsername.roles=10", 10, 50);
-      measure(monitor, "user.loadUserByUsername.roles=1000", 1000, 20);
+    EtmMonitor monitor = JetmSupport.monitor();
+    measure(monitor, "user.loadUserByUsername.roles=10", 10, 50);
+    measure(monitor, "user.loadUserByUsername.roles=1000", 1000, 20);
 
-      StringWriter buffer = new StringWriter();
-      monitor.render(new SimpleTextRenderer(buffer));
-      String report = buffer.toString();
-      System.out.println(report);
+    StringWriter buffer = new StringWriter();
+    monitor.render(new SimpleTextRenderer(buffer));
+    System.out.println(buffer);
 
-      assertTrue(report.contains("user.loadUserByUsername.roles=10")
-          && report.contains("user.loadUserByUsername.roles=1000"));
-    } finally {
-      if (arrancadoAqui) {
-        monitor.stop();
-      }
-    }
+    JetmSupport.assertAverageBelow(monitor, "user.loadUserByUsername.roles=1000", JetmSupport.UNIDAD_MAX_MS);
   }
 
   private void measure(EtmMonitor monitor, String pointName, int roles, int repetitions) {
