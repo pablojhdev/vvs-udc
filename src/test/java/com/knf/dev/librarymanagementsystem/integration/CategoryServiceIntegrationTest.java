@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.knf.dev.librarymanagementsystem.entity.Book;
 import com.knf.dev.librarymanagementsystem.entity.Category;
 import com.knf.dev.librarymanagementsystem.exception.NotFoundException;
 import com.knf.dev.librarymanagementsystem.repository.BookRepository;
@@ -221,6 +222,25 @@ class CategoryServiceIntegrationTest {
 		@DisplayName("id inexistente lanza NotFoundException")
 		void inexistente() {
 			assertThrows(NotFoundException.class, () -> categoryService.deleteCategory(999L));
+		}
+
+		@Test
+		@Tag("bug")
+		@DisplayName("una categoría con libros debe poder borrarse")
+		void conLibrosSeBorra() {
+			Category category = new Category("Con libros");
+			Book book = new Book("ISBN-CAT-1", "Libro", "SER-1", "descripcion");
+			book.addCategories(category);
+			bookRepository.save(book);
+			entityManager.flush();
+			entityManager.clear();
+			Long id = categoryService.findAllCategories().get(0).getId();
+
+			categoryService.deleteCategory(id);
+			entityManager.flush();
+			entityManager.clear();
+
+			assertThrows(NotFoundException.class, () -> categoryService.findCategoryById(id));
 		}
 	}
 }
