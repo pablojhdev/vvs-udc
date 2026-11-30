@@ -25,8 +25,12 @@ class UserArchitectureTest {
   @ArchTest
   static final ArchRule userServiceImplLivesInImplPackage = classes()
       .that().haveSimpleName("UserServiceImpl")
-      .should().resideInAPackage("..service.impl..")
-      .andShould().implement(UserService.class);
+      .should().resideInAPackage("..service.impl..");
+
+  @ArchTest
+  static final ArchRule userServiceImplImplementsUserService = classes()
+      .that().haveSimpleName("UserServiceImpl")
+      .should().implement(UserService.class);
 
   @ArchTest
   static final ArchRule userServiceImplDependsOnRepository = classes()

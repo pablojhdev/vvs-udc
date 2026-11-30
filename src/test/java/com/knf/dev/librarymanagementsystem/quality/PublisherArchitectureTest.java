@@ -23,8 +23,12 @@ class PublisherArchitectureTest {
   @ArchTest
   static final ArchRule publisherServiceImplLivesInImplPackage = classes()
       .that().haveSimpleName("PublisherServiceImpl")
-      .should().resideInAPackage("..service.impl..")
-      .andShould().implement(PublisherService.class);
+      .should().resideInAPackage("..service.impl..");
+
+  @ArchTest
+  static final ArchRule publisherServiceImplImplementsPublisherService = classes()
+      .that().haveSimpleName("PublisherServiceImpl")
+      .should().implement(PublisherService.class);
 
   @ArchTest
   static final ArchRule publisherServiceImplDependsOnRepository = classes()

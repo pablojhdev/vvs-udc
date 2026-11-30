@@ -23,8 +23,12 @@ class AuthorArchitectureTest {
 	@ArchTest
 	static final ArchRule authorServiceImplLivesInImplPackage = classes()
 			.that().haveSimpleName("AuthorServiceImpl")
-			.should().resideInAPackage("..service.impl..")
-			.andShould().implement(AuthorService.class);
+			.should().resideInAPackage("..service.impl..");
+
+	@ArchTest
+	static final ArchRule authorServiceImplImplementsAuthorService = classes()
+			.that().haveSimpleName("AuthorServiceImpl")
+			.should().implement(AuthorService.class);
 
 	@ArchTest
 	static final ArchRule authorServiceImplDependsOnRepository = classes()

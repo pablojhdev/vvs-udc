@@ -30,8 +30,14 @@ class BookArchitectureTest {
           .that()
           .haveSimpleName("BookServiceImpl")
           .should()
-          .resideInAPackage("..service.impl..")
-          .andShould()
+          .resideInAPackage("..service.impl..");
+
+  @ArchTest
+  static final ArchRule bookServiceImplImplementsBookService =
+      classes()
+          .that()
+          .haveSimpleName("BookServiceImpl")
+          .should()
           .implement(BookService.class);
 
   @ArchTest

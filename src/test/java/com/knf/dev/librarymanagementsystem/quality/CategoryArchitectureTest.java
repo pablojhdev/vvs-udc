@@ -30,8 +30,14 @@ class CategoryArchitectureTest {
           .that()
           .haveSimpleName("CategoryServiceImpl")
           .should()
-          .resideInAPackage("..service.impl..")
-          .andShould()
+          .resideInAPackage("..service.impl..");
+
+  @ArchTest
+  static final ArchRule categoryServiceImplImplementsCategoryService =
+      classes()
+          .that()
+          .haveSimpleName("CategoryServiceImpl")
+          .should()
           .implement(CategoryService.class);
 
   @ArchTest
