@@ -15,17 +15,20 @@
 
 | Nivel | Clases |
 |-------|--------|
-| Unidad | `quality/AuthorServiceImplPerformanceTest`, `BookServiceImplPerformanceTest`, `PublisherServiceImplPerformanceTest`, `UserServiceImplPerformanceTest` |
-| Integración | `integration/AuthorServiceIntegrationPerformanceTest`, `BookServiceIntegrationPerformanceTest`, `PublisherServiceIntegrationPerformanceTest`, `UserServiceIntegrationPerformanceTest` |
+| Unidad | `quality/AuthorServiceImplPerformanceTest`, `BookServiceImplPerformanceTest`, `CategoryServiceImplPerformanceTest`, `PublisherServiceImplPerformanceTest`, `UserServiceImplPerformanceTest` |
+| Integración | `integration/AuthorServiceIntegrationPerformanceTest`, `BookServiceIntegrationPerformanceTest`, `CategoryServiceIntegrationPerformanceTest`, `PublisherServiceIntegrationPerformanceTest`, `UserServiceIntegrationPerformanceTest` |
 
 ## Qué miden
 
-Operaciones representativas (`findPaginated`, `findAll` + mapper, `loadUserByUsername`, etc.) con catálogos de distinto tamaño. El monitor JETM registra puntos de medición; el assert comprueba que el informe de texto contiene esos puntos (observabilidad del coste temporal a dos niveles: mock vs H2).
+Operaciones representativas (`findPaginated`, `findAll`, `findAll` + mapper, `loadUserByUsername`) con catálogos de distinto tamaño, a nivel de mock y contra H2. Category mide `findAllCategories` porque su servicio no pagina.
 
-Category no tiene `*PerformanceTest` propio: su servicio no expone paginación equivalente; el patrón queda cubierto en Author/Book/Publisher/User.
+El assert no mira solo que el punto salga en el informe. Exige la media que calcula JETM:
+
+- unidad (memoria): media **&lt; 500 ms** (`JetmSupport.UNIDAD_MAX_MS`)
+- integración (H2): media **&lt; 2000 ms** (`JetmSupport.INTEGRACION_MAX_MS`)
 
 ## Cómo regenerar
 
 ```bash
-mvn test -Dtest="*PerformanceTest"
+mvn test -Pperformance
 ```
