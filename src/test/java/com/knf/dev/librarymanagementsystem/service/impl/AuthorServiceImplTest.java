@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -16,6 +17,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -354,6 +356,29 @@ class AuthorServiceImplTest {
 			Page<Author> pagina = authorService.findPaginated(PageRequest.of(0, 10));
 
 			assertEquals(todos, pagina.getContent());
+		}
+
+		@Test
+		@Tag("bug")
+		@DisplayName("findPaginated debe consultar findAll una sola vez")
+		void findAllUnaSolaVez() {
+			when(authorRepository.findAll()).thenReturn(cincoAutores());
+
+			authorService.findPaginated(PageRequest.of(0, 2));
+
+			verify(authorRepository, times(1)).findAll();
+		}
+
+		@Test
+		@Tag("bug")
+		@DisplayName("la página debe salir de la misma lista con la que se calcula el total")
+		void paginaYTotalDeLaMismaLista() {
+			List<Author> uno = List.of(autor(1L, "A"));
+			when(authorRepository.findAll()).thenReturn(cincoAutores(), uno, uno, uno);
+
+			Page<Author> pagina = authorService.findPaginated(PageRequest.of(0, 2));
+
+			assertEquals(2, pagina.getContent().size());
 		}
 	}
 
