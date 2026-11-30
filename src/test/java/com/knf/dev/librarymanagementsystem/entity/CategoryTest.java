@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 class CategoryTest {
@@ -264,6 +266,21 @@ class CategoryTest {
                 "Comprobar que no se almacenan varias veces la misma instancia de un libro",
                 () -> assertEquals(1, category.getBooks().size())
         );
+    }
+
+    @Test
+    @Tag("bug")
+    @DisplayName("getBooks no debe permitir modificar los libros de la categoría (SpotBugs EI_EXPOSE_REP)")
+    void getBooksNoExponeElSetInterno() {
+        Category category = new Category("Category");
+
+        try {
+            category.getBooks().add(book1);
+        } catch (UnsupportedOperationException vistaNoModificable) {
+            // devolver una vista no modificable también corrige el fallo
+        }
+
+        assertTrue(category.getBooks().isEmpty());
     }
 
 }
