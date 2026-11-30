@@ -7,9 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
+import javax.persistence.EntityManager;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,6 +36,9 @@ class CategoryServiceIntegrationTest {
 
 	@Autowired
 	private BookRepository bookRepository;
+
+	@Autowired
+	private EntityManager entityManager;
 
 	@BeforeEach
 	void setUp() {
@@ -135,6 +141,16 @@ class CategoryServiceIntegrationTest {
 			categoryService.createCategory(new Category("Category 1"));
 
 			assertNotNull(categoryRepository.findAll().get(0).getId());
+		}
+
+		@Test
+		@Tag("bug")
+		@DisplayName("un nombre vacío debe rechazarse")
+		void nombreVacioSeRechaza() {
+			assertThrows(RuntimeException.class, () -> {
+				categoryService.createCategory(new Category(""));
+				entityManager.flush();
+			});
 		}
 	}
 
