@@ -21,5 +21,7 @@ Unidades de dominio: **Author**, **Book**, **Category**, **Publisher**, **User**
 
 ```bash
 mvn test
+mvn test -Parchitecture
+mvn test -Pperformance
 mvn clean test-compile org.pitest:pitest-maven:mutationCoverage
 ```

@@ -326,7 +326,7 @@
 						<artifactId>maven-surefire-plugin</artifactId>
 						<configuration combine.self="override">
 							<includes>
-								<include>**/architecture/**</include>
+								<include>**/quality/*ArchitectureTest.java</include>
 							</includes>
 						</configuration>
 					</plugin>
@@ -342,7 +342,8 @@
 						<artifactId>maven-surefire-plugin</artifactId>
 						<configuration combine.self="override">
 							<includes>
-								<include>**/performance/**</include>
+								<include>**/quality/*PerformanceTest.java</include>
+								<include>**/integration/*PerformanceTest.java</include>
 							</includes>
 						</configuration>
 					</plugin>
