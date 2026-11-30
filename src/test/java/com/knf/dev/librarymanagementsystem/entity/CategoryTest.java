@@ -6,6 +6,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -279,6 +280,31 @@ class CategoryTest {
         } catch (UnsupportedOperationException vistaNoModificable) {
             // devolver una vista no modificable también corrige el fallo
         }
+
+        assertTrue(category.getBooks().isEmpty());
+    }
+
+    @Test
+    @Tag("bug")
+    @DisplayName("setBooks debe guardar una copia del set recibido (SpotBugs EI_EXPOSE_REP2)")
+    void setBooksGuardaUnaCopia() {
+        Category category = new Category("Category");
+        Set<Book> books = new HashSet<>();
+
+        category.setBooks(books);
+
+        assertNotSame(books, category.getBooks());
+    }
+
+    @Test
+    @Tag("bug")
+    @DisplayName("mutar el set original tras setBooks no debe cambiar la categoría (SpotBugs EI_EXPOSE_REP2)")
+    void setBooksNoDependeDelSetOriginal() {
+        Category category = new Category("Category");
+        Set<Book> books = new HashSet<>();
+        category.setBooks(books);
+
+        books.add(book1);
 
         assertTrue(category.getBooks().isEmpty());
     }
