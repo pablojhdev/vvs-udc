@@ -57,13 +57,18 @@ Con el filtro desactivado SpotBugs informa de **26** avisos: los 15 anteriores y
 
 | Issue | Hallazgo |
 |-------|----------|
-| [#12](https://github.com/pablojhdcoder/vvs-udc/issues/12) | `Book#getAuthors` |
-| [#13](https://github.com/pablojhdcoder/vvs-udc/issues/13) | getters categories / publishers |
-| [#14](https://github.com/pablojhdcoder/vvs-udc/issues/14) | setters Book |
-| [#15](https://github.com/pablojhdcoder/vvs-udc/issues/15) | `Author#getBooks` / `setBooks` |
-| [#19](https://github.com/pablojhdcoder/vvs-udc/issues/19) | `Publisher#getBooks` |
-| [#18](https://github.com/pablojhdcoder/vvs-udc/issues/18) | `Publisher#setBooks` |
-| [#21](https://github.com/pablojhdcoder/vvs-udc/issues/21) | `User#getRoles` |
-| [#20](https://github.com/pablojhdcoder/vvs-udc/issues/20) | constructor de `User` / `setRoles` |
-| pendiente | `Category#getBooks` |
-| pendiente | `Category#setBooks` |
+| [#12](https://github.com/pablojhdev/vvs-udc/issues/12) | `Book#getAuthors` |
+| [#13](https://github.com/pablojhdev/vvs-udc/issues/13) | `Book#getCategories` |
+| [#48](https://github.com/pablojhdev/vvs-udc/issues/48) | `Book#getPublishers` |
+| [#14](https://github.com/pablojhdev/vvs-udc/issues/14) | `Book#setAuthors` |
+| [#49](https://github.com/pablojhdev/vvs-udc/issues/49) | `Book#setCategories` |
+| [#50](https://github.com/pablojhdev/vvs-udc/issues/50) | `Book#setPublishers` |
+| [#15](https://github.com/pablojhdev/vvs-udc/issues/15) | `Author#getBooks` |
+| [#51](https://github.com/pablojhdev/vvs-udc/issues/51) | `Author#setBooks` |
+| [#36](https://github.com/pablojhdev/vvs-udc/issues/36) | `Category#getBooks` |
+| [#37](https://github.com/pablojhdev/vvs-udc/issues/37) | `Category#setBooks` |
+| [#19](https://github.com/pablojhdev/vvs-udc/issues/19) | `Publisher#getBooks` |
+| [#18](https://github.com/pablojhdev/vvs-udc/issues/18) | `Publisher#setBooks` |
+| [#21](https://github.com/pablojhdev/vvs-udc/issues/21) | `User#getRoles` |
+| [#20](https://github.com/pablojhdev/vvs-udc/issues/20) | constructor de `User` |
+| [#52](https://github.com/pablojhdev/vvs-udc/issues/52) | `User#setRoles` |
