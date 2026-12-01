@@ -1,4 +1,4 @@
-package com.knf.dev.librarymanagementsystem.quality;
+package com.knf.dev.librarymanagementsystem.service.impl;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import com.knf.dev.librarymanagementsystem.entity.Publisher;
 import com.knf.dev.librarymanagementsystem.repository.PublisherRepository;
-import com.knf.dev.librarymanagementsystem.service.impl.PublisherServiceImpl;
 import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 import com.knf.dev.librarymanagementsystem.util.Mapper;
 

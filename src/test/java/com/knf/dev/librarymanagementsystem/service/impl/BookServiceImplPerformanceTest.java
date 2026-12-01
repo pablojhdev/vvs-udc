@@ -1,11 +1,10 @@
-package com.knf.dev.librarymanagementsystem.quality;
+package com.knf.dev.librarymanagementsystem.service.impl;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.knf.dev.librarymanagementsystem.entity.Book;
 import com.knf.dev.librarymanagementsystem.repository.BookRepository;
-import com.knf.dev.librarymanagementsystem.service.impl.BookServiceImpl;
 import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 import etm.core.monitor.EtmMonitor;
 import etm.core.monitor.EtmPoint;

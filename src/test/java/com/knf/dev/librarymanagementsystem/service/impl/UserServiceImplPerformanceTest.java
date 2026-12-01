@@ -1,4 +1,4 @@
-package com.knf.dev.librarymanagementsystem.quality;
+package com.knf.dev.librarymanagementsystem.service.impl;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import com.knf.dev.librarymanagementsystem.entity.Role;
 import com.knf.dev.librarymanagementsystem.entity.User;
 import com.knf.dev.librarymanagementsystem.repository.UserRepository;
-import com.knf.dev.librarymanagementsystem.service.impl.UserServiceImpl;
 import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 
 import etm.core.monitor.EtmMonitor;

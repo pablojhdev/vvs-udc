@@ -1,4 +1,4 @@
-package com.knf.dev.librarymanagementsystem.quality;
+package com.knf.dev.librarymanagementsystem.service.impl;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -12,7 +12,6 @@ import org.springframework.data.domain.PageRequest;
 
 import com.knf.dev.librarymanagementsystem.entity.Author;
 import com.knf.dev.librarymanagementsystem.repository.AuthorRepository;
-import com.knf.dev.librarymanagementsystem.service.impl.AuthorServiceImpl;
 import com.knf.dev.librarymanagementsystem.support.JetmSupport;
 
 import etm.core.monitor.EtmMonitor;
