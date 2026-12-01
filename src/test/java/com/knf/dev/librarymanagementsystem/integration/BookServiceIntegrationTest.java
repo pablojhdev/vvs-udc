@@ -4,12 +4,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.knf.dev.librarymanagementsystem.entity.Author;
 import com.knf.dev.librarymanagementsystem.entity.Book;
 import com.knf.dev.librarymanagementsystem.exception.NotFoundException;
+import com.knf.dev.librarymanagementsystem.repository.AuthorRepository;
 import com.knf.dev.librarymanagementsystem.repository.BookRepository;
 import com.knf.dev.librarymanagementsystem.service.BookService;
+import javax.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,6 +38,10 @@ class BookServiceIntegrationTest {
   @Autowired private BookService bookService;
 
   @Autowired private BookRepository bookRepository;
+
+  @Autowired private AuthorRepository authorRepository;
+
+  @Autowired private EntityManager entityManager;
 
   @BeforeEach
   void catalogoBaleiro() {
@@ -185,5 +193,45 @@ class BookServiceIntegrationTest {
     }
 
     assertEquals(5, bookService.findPaginated(PageRequest.of(0, 2)).getTotalElements());
+  }
+
+  /** Dos libros con el mismo autor; devuelve el id del primero, que es el que se borra. */
+  private Long dosLibrosDelMismoAutor() {
+    Author autor = new Author("Compartido", "autor de dos libros");
+    Book primero = libro("ISBN-CASC-1", "Primero");
+    Book segundo = libro("ISBN-CASC-2", "Segundo");
+    primero.addAuthors(autor);
+    segundo.addAuthors(autor);
+    bookRepository.save(primero);
+    bookRepository.save(segundo);
+    entityManager.flush();
+    entityManager.clear();
+    return primero.getId();
+  }
+
+  @Test
+  @Tag("bug")
+  @DisplayName("borrar un libro no debe borrar a su autor")
+  void deleteBookConservaElAutor() {
+    Long id = dosLibrosDelMismoAutor();
+
+    bookService.deleteBook(id);
+    entityManager.flush();
+    entityManager.clear();
+
+    assertEquals(1, authorRepository.findAll().stream().filter(a -> "Compartido".equals(a.getName())).count());
+  }
+
+  @Test
+  @Tag("bug")
+  @DisplayName("borrar un libro no debe borrar otros libros del mismo autor")
+  void deleteBookConservaLosOtrosLibros() {
+    Long id = dosLibrosDelMismoAutor();
+
+    bookService.deleteBook(id);
+    entityManager.flush();
+    entityManager.clear();
+
+    assertEquals(1, bookRepository.count());
   }
 }
