@@ -159,6 +159,14 @@ class BookServiceIntegrationTest {
   }
 
   @Test
+  @DisplayName("search por número de serie encuentra el libro")
+  void searchPorSerialName() {
+    bookService.createBook(new Book("ISBN-11", "Clean Code", "SERIE-UNICA", "descripcion"));
+
+    assertEquals("SERIE-UNICA", bookService.searchBooks("UNICA").get(0).getSerialName());
+  }
+
+  @Test
   @DisplayName("search sin coincidencias devuelve vacío")
   void searchSenCoincidencias() {
     bookService.createBook(libro("ISBN-10", "Clean Code"));
