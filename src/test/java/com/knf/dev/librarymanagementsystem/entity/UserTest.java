@@ -2,8 +2,8 @@ package com.knf.dev.librarymanagementsystem.entity;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -139,8 +141,8 @@ class UserTest {
     User user = new User("Samu", "Test", "samu@test.com", "hash123", roles);
 
     assertAll(
-        "Comprobar que el constructor completo guarda la misma instancia de roles",
-        () -> assertSame(roles, user.getRoles())
+        "Comprobar que el constructor completo guarda los roles recibidos",
+        () -> assertEquals(roles, user.getRoles())
     );
   }
 
@@ -462,16 +464,43 @@ class UserTest {
   }
 
   @Test
-  void shouldKeepSameRolesInstance() {
-    User user = usuario();
-    List<Role> roles = new ArrayList<>(List.of(roleUser));
+  @Tag("bug")
+  @DisplayName("mutar la colección original tras el constructor no debe cambiar los roles (SpotBugs EI_EXPOSE_REP2)")
+  void constructorNoRetieneLaColeccionDeRoles() {
+    List<Role> roles = new ArrayList<>();
+    User user = new User("Samu", "Test", "samu@test.com", "hash123", roles);
 
+    roles.add(roleAdmin);
+
+    assertTrue(user.getRoles().isEmpty());
+  }
+
+  @Test
+  @Tag("bug")
+  @DisplayName("mutar la colección original tras setRoles no debe cambiar los roles (SpotBugs EI_EXPOSE_REP2)")
+  void setRolesNoRetieneLaColeccionOriginal() {
+    User user = usuario();
+    List<Role> roles = new ArrayList<>();
     user.setRoles(roles);
 
-    assertAll(
-        "Comprobar que setRoles guarda la misma instancia de la colección, sin copiarla",
-        () -> assertSame(roles, user.getRoles())
-    );
+    roles.add(roleAdmin);
+
+    assertTrue(user.getRoles().isEmpty());
+  }
+
+  @Test
+  @Tag("bug")
+  @DisplayName("mutar la colección devuelta por getRoles no debe cambiar los roles (SpotBugs EI_EXPOSE_REP)")
+  void getRolesNoExponeLaColeccionInterna() {
+    User user = usuario();
+
+    try {
+      user.getRoles().add(roleAdmin);
+    } catch (UnsupportedOperationException vistaNoModificable) {
+      // devolver una vista no modificable también corrige el fallo
+    }
+
+    assertFalse(user.getRoles().contains(roleAdmin));
   }
 
   @Test

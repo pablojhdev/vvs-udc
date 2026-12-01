@@ -2,10 +2,10 @@ package com.knf.dev.librarymanagementsystem.entity;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -13,6 +13,8 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -328,16 +330,31 @@ class PublisherTest {
   }
 
   @Test
-  void shouldKeepSameSetInstance() {
+  @Tag("bug")
+  @DisplayName("mutar el set devuelto por getBooks no debe cambiar la editorial (SpotBugs EI_EXPOSE_REP)")
+  void getBooksNoExponeElSetInterno() {
     Publisher publisher = new Publisher("Pearson");
-    Set<Book> books = new HashSet<>(Set.of(book1));
 
+    try {
+      publisher.getBooks().add(book1);
+    } catch (UnsupportedOperationException vistaNoModificable) {
+      // devolver una vista no modificable también corrige el fallo
+    }
+
+    assertFalse(publisher.getBooks().contains(book1));
+  }
+
+  @Test
+  @Tag("bug")
+  @DisplayName("mutar el set original tras setBooks no debe cambiar la editorial (SpotBugs EI_EXPOSE_REP2)")
+  void setBooksNoRetieneElSetOriginal() {
+    Publisher publisher = new Publisher("Pearson");
+    Set<Book> books = new HashSet<>();
     publisher.setBooks(books);
 
-    assertAll(
-        "Comprobar que setBooks guarda la misma instancia del conjunto, sin copiarla",
-        () -> assertSame(books, publisher.getBooks())
-    );
+    books.add(book1);
+
+    assertTrue(publisher.getBooks().isEmpty());
   }
 
   @Test

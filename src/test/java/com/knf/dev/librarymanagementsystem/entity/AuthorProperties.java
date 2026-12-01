@@ -58,9 +58,9 @@ class AuthorProperties {
 	void anadirElMismoLibroNoDuplica(@ForAll @StringLength(min = 1, max = 30) String nombreLibro) {
 		Author author = new Author("Ada", "desc");
 		Book book = new Book("isbn-" + nombreLibro, nombreLibro, "SN", "d");
-		author.getBooks().add(book);
+		book.addAuthors(author);
 
-		author.getBooks().add(book);
+		book.addAuthors(author);
 
 		assertEquals(1, author.getBooks().size());
 	}
@@ -69,7 +69,7 @@ class AuthorProperties {
 	void trasAnadirUnLibroElTamanoEsUno(@ForAll @StringLength(min = 1, max = 40) String name) {
 		Author author = new Author(name, "desc");
 
-		author.getBooks().add(new Book("isbn-" + name, name, "SN", "d"));
+		new Book("isbn-" + name, name, "SN", "d").addAuthors(author);
 
 		assertEquals(1, author.getBooks().size());
 	}
@@ -77,7 +77,7 @@ class AuthorProperties {
 	@Property(tries = 20)
 	void setBooksVacioDejaLaColeccionVacia(@ForAll @StringLength(min = 1, max = 40) String name) {
 		Author author = new Author(name, "desc");
-		author.getBooks().add(new Book("isbn-" + name, name, "SN", "d"));
+		new Book("isbn-" + name, name, "SN", "d").addAuthors(author);
 
 		author.setBooks(new HashSet<>());
 

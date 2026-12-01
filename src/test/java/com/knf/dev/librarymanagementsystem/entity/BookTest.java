@@ -3,7 +3,6 @@ package com.knf.dev.librarymanagementsystem.entity;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -11,6 +10,7 @@ import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -263,7 +263,7 @@ class BookTest {
 
       book.setAuthors(autores);
 
-      assertSame(autores, book.getAuthors());
+      assertEquals(autores, book.getAuthors());
     }
 
     @Test
@@ -275,7 +275,7 @@ class BookTest {
 
       book.setCategories(categorias);
 
-      assertSame(categorias, book.getCategories());
+      assertEquals(categorias, book.getCategories());
     }
 
     @Test
@@ -287,7 +287,7 @@ class BookTest {
 
       book.setPublishers(editoriais);
 
-      assertSame(editoriais, book.getPublishers());
+      assertEquals(editoriais, book.getPublishers());
     }
   }
 
@@ -736,49 +736,65 @@ class BookTest {
   }
 
   @Nested
-  @DisplayName("SpotBugs EI_EXPOSE_REP: el getter devuelve la colección interna")
+  @DisplayName("SpotBugs EI_EXPOSE_REP: el getter no debe exponer la colección interna")
   class ExposeRep {
 
     @Test
-    @DisplayName("getAuthors: mutar el set devuelto cambia el libro")
+    @Tag("bug")
+    @DisplayName("getAuthors: mutar el set devuelto no debe cambiar el libro")
     void getAuthors() {
       Book book = libro();
       Author author = new Author("Martin", "Uncle Bob");
 
-      book.getAuthors().add(author);
+      try {
+        book.getAuthors().add(author);
+      } catch (UnsupportedOperationException vistaNoModificable) {
+        // devolver una vista no modificable también corrige el fallo
+      }
 
-      assertTrue(book.getAuthors().contains(author));
+      assertFalse(book.getAuthors().contains(author));
     }
 
     @Test
-    @DisplayName("getCategories: mutar el set devuelto cambia el libro")
+    @Tag("bug")
+    @DisplayName("getCategories: mutar el set devuelto no debe cambiar el libro")
     void getCategories() {
       Book book = libro();
       Category category = new Category("Software");
 
-      book.getCategories().add(category);
+      try {
+        book.getCategories().add(category);
+      } catch (UnsupportedOperationException vistaNoModificable) {
+        // devolver una vista no modificable también corrige el fallo
+      }
 
-      assertTrue(book.getCategories().contains(category));
+      assertFalse(book.getCategories().contains(category));
     }
 
     @Test
-    @DisplayName("getPublishers: mutar el set devuelto cambia el libro")
+    @Tag("bug")
+    @DisplayName("getPublishers: mutar el set devuelto no debe cambiar el libro")
     void getPublishers() {
       Book book = libro();
       Publisher publisher = new Publisher("Prentice Hall");
 
-      book.getPublishers().add(publisher);
+      try {
+        book.getPublishers().add(publisher);
+      } catch (UnsupportedOperationException vistaNoModificable) {
+        // devolver una vista no modificable también corrige el fallo
+      }
 
-      assertTrue(book.getPublishers().contains(publisher));
+      assertFalse(book.getPublishers().contains(publisher));
     }
   }
 
   @Nested
-  @DisplayName("SpotBugs EI_EXPOSE_REP2: el setter guarda el set que le pasan")
+  @DisplayName("SpotBugs EI_EXPOSE_REP2: el setter no debe retener el set que le pasan")
   class ExposeRep2 {
 
     @Test
-    @DisplayName("setAuthors: mutar el set original cambia el libro")
+    @Tag("bug")
+    @DisplayName("setAuthors: mutar el set original no debe cambiar el libro")
     void setAuthors() {
       Book book = libro();
       Set<Author> autores = new HashSet<>();
@@ -786,11 +802,12 @@ class BookTest {
 
       autores.add(new Author("Martin", "Uncle Bob"));
 
-      assertEquals(1, book.getAuthors().size());
+      assertTrue(book.getAuthors().isEmpty());
     }
 
     @Test
-    @DisplayName("setCategories: mutar el set original cambia el libro")
+    @Tag("bug")
+    @DisplayName("setCategories: mutar el set original no debe cambiar el libro")
     void setCategories() {
       Book book = libro();
       Set<Category> categorias = new HashSet<>();
@@ -798,11 +815,12 @@ class BookTest {
 
       categorias.add(new Category("Software"));
 
-      assertEquals(1, book.getCategories().size());
+      assertTrue(book.getCategories().isEmpty());
     }
 
     @Test
-    @DisplayName("setPublishers: mutar el set original cambia el libro")
+    @Tag("bug")
+    @DisplayName("setPublishers: mutar el set original no debe cambiar el libro")
     void setPublishers() {
       Book book = libro();
       Set<Publisher> editoriais = new HashSet<>();
@@ -810,7 +828,7 @@ class BookTest {
 
       editoriais.add(new Publisher("Prentice Hall"));
 
-      assertEquals(1, book.getPublishers().size());
+      assertTrue(book.getPublishers().isEmpty());
     }
   }
 }

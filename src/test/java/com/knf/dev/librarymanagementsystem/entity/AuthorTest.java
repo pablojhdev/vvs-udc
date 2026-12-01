@@ -1,8 +1,8 @@
 package com.knf.dev.librarymanagementsystem.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -187,7 +188,7 @@ class AuthorTest {
 
 			author.setBooks(libros);
 
-			assertSame(libros, author.getBooks());
+			assertEquals(libros, author.getBooks());
 		}
 	}
 
@@ -201,7 +202,7 @@ class AuthorTest {
 			Author author = autor();
 			Book book = libro("978-1");
 
-			author.getBooks().add(book);
+			book.addAuthors(author);
 
 			assertTrue(author.getBooks().contains(book));
 		}
@@ -211,9 +212,9 @@ class AuthorTest {
 		void addRepetidoNoDuplica() {
 			Author author = autor();
 			Book book = libro("978-1");
-			author.getBooks().add(book);
+			book.addAuthors(author);
 
-			author.getBooks().add(book);
+			book.addAuthors(author);
 
 			assertEquals(1, author.getBooks().size());
 		}
@@ -222,9 +223,9 @@ class AuthorTest {
 		@DisplayName("add de otro libro deja dos")
 		void addDeOtroLibro() {
 			Author author = autor();
-			author.getBooks().add(libro("978-1"));
+			libro("978-1").addAuthors(author);
 
-			author.getBooks().add(libro("978-2"));
+			libro("978-2").addAuthors(author);
 
 			assertEquals(2, author.getBooks().size());
 		}
@@ -234,9 +235,9 @@ class AuthorTest {
 		void removeUltimoDejaVacio() {
 			Author author = autor();
 			Book book = libro("978-1");
-			author.getBooks().add(book);
+			book.addAuthors(author);
 
-			author.getBooks().remove(book);
+			book.removeAuthors(author);
 
 			assertTrue(author.getBooks().isEmpty());
 		}
@@ -247,10 +248,10 @@ class AuthorTest {
 			Author author = autor();
 			Book primero = libro("978-1");
 			Book segundo = libro("978-2");
-			author.getBooks().add(primero);
-			author.getBooks().add(segundo);
+			primero.addAuthors(author);
+			segundo.addAuthors(author);
 
-			author.getBooks().remove(primero);
+			primero.removeAuthors(author);
 
 			assertTrue(author.getBooks().contains(segundo));
 		}
@@ -260,7 +261,7 @@ class AuthorTest {
 		void removeEnVacioSigueVacio() {
 			Author author = autor();
 
-			author.getBooks().remove(libro("978-1"));
+			libro("978-1").removeAuthors(author);
 
 			assertTrue(author.getBooks().isEmpty());
 		}
@@ -282,7 +283,7 @@ class AuthorTest {
 		@DisplayName("ConElementos --set(vacío)--> Vacío")
 		void setBooksVacio() {
 			Author author = autor();
-			author.getBooks().add(libro("978-1"));
+			libro("978-1").addAuthors(author);
 
 			author.setBooks(new HashSet<>());
 
@@ -291,30 +292,36 @@ class AuthorTest {
 	}
 
 	@Nested
-	@DisplayName("El getter devuelve el set interno")
+	@DisplayName("SpotBugs EI_EXPOSE_REP/REP2: el set interno no debe quedar expuesto")
 	class SetInterno {
 
 		@Test
-		@DisplayName("clear sobre el set devuelto deja al autor sin libros")
-		void clearSobreElSetDevuelto() {
+		@Tag("bug")
+		@DisplayName("mutar el set devuelto por getBooks no debe cambiar el autor")
+		void getBooksNoExponeElSetInterno() {
 			Author author = autor();
-			author.getBooks().add(libro("978-1"));
+			Book book = libro("978-1");
 
-			author.getBooks().clear();
+			try {
+				author.getBooks().add(book);
+			} catch (UnsupportedOperationException vistaNoModificable) {
+				// devolver una vista no modificable también corrige el fallo
+			}
 
-			assertTrue(author.getBooks().isEmpty());
+			assertFalse(author.getBooks().contains(book));
 		}
 
 		@Test
-		@DisplayName("mutar el set original después de setBooks cambia el autor")
-		void setBooksGuardaLaMismaReferencia() {
+		@Tag("bug")
+		@DisplayName("mutar el set original después de setBooks no debe cambiar el autor")
+		void setBooksNoRetieneElSetOriginal() {
 			Author author = autor();
 			Set<Book> libros = new HashSet<>();
 			author.setBooks(libros);
 
 			libros.add(libro("978-1"));
 
-			assertEquals(1, author.getBooks().size());
+			assertTrue(author.getBooks().isEmpty());
 		}
 	}
 }
