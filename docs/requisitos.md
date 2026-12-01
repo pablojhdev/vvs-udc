@@ -36,6 +36,7 @@ Se prueba **solo el backend Java**:
 
 - `entity`, `service` / `service.impl`, `repository` (a través de integración), `util.Mapper`, `constant.Item`, `exception`, `vo`.
 - `controller`: como clases Java, con el servicio simulado (Mockito). Se comprueba que delegan en el servicio, qué meten en el `Model` y las redirecciones.
+- `securityconfig` y `Application`: el codificador de contraseñas, el proveedor de autenticación, las reglas de acceso (con MockMvc, solo redirecciones y estado de autenticación) y los datos iniciales.
 
 Queda **fuera de alcance el frontend**: plantillas Thymeleaf, JavaScript de los formularios y comprobación de que una vista existe o se renderiza. Por eso las pruebas de controlador no validan nombres de vista contra las plantillas.
 
@@ -47,6 +48,8 @@ El proyecto no tiene especificación escrita. El comportamiento esperado de cada
 2. **Restricciones declaradas en las entidades JPA**: `nullable = false`, `unique = true`, `length`.
 3. **Intención del proyecto original**: el commit upstream `f1e4a83` ("users are not allowed to add empty book/category/author") establece que los nombres vacíos no se admiten; la regla solo se implementó en el cliente.
 4. **Buenas prácticas señaladas por las herramientas**: SpotBugs (no exponer ni retener colecciones mutables internas) y PITest.
+
+Todas las unidades tienen pruebas con datos aleatorios (ficheros `*Properties.java`, jqwik) salvo `IndexController` y `Application`, cuyos métodos no reciben datos de entrada.
 
 Una prueba que comprueba ese comportamiento y **falla** documenta un bug. Esas pruebas llevan `@Tag("bug")`, tienen su issue y se ejecutan con `mvn test -Pbugs` (ver [README](README.md)).
 

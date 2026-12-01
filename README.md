@@ -7,7 +7,8 @@ Informes de la rúbrica en [`docs/`](docs/README.md)
 Capturas de los HTML en `docs/capturas/`.
 
 ```bash
-mvn test
+mvn test                       # suite en verde + JaCoCo, Checkstyle y SpotBugs
+mvn test -Pbugs                # solo las pruebas que destapan bugs abiertos (fallan)
 mvn org.pitest:pitest-maven:mutationCoverage
 ```
 

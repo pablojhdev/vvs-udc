@@ -15,8 +15,10 @@
 
 | Nivel | Clases |
 |-------|--------|
-| Unidad | `quality/AuthorServiceImplPerformanceTest`, `BookServiceImplPerformanceTest`, `CategoryServiceImplPerformanceTest`, `PublisherServiceImplPerformanceTest`, `UserServiceImplPerformanceTest` |
+| Unidad | `service/impl/AuthorServiceImplPerformanceTest`, `BookServiceImplPerformanceTest`, `CategoryServiceImplPerformanceTest`, `PublisherServiceImplPerformanceTest`, `UserServiceImplPerformanceTest` |
 | Integración | `integration/AuthorServiceIntegrationPerformanceTest`, `BookServiceIntegrationPerformanceTest`, `CategoryServiceIntegrationPerformanceTest`, `PublisherServiceIntegrationPerformanceTest`, `UserServiceIntegrationPerformanceTest` |
+
+Las pruebas de unidad están en el mismo paquete que las demás pruebas de unidad de cada servicio (`service/impl`) y las de integración junto a las de integración (`integration`).
 
 ## Qué miden
 

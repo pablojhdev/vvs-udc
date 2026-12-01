@@ -49,7 +49,7 @@ Todas las clases del backend están al 100 % de líneas salvo las tres de la tab
 | Clase | Qué no se cubre | Por qué |
 |-------|-----------------|---------|
 | `Mapper` | 1 línea (96,4 % instrucciones) | Es el **constructor implícito** de la clase: `Mapper` solo tiene métodos estáticos y no declara constructor privado, así que nunca se instancia. Cubrirlo exigiría un `new Mapper()` sin sentido. |
-| `Application` | 2 líneas | El método `main`, que arranca Spring Boot. Las pruebas `@SpringBootTest` levantan el contexto sin pasar por `main`; el `CommandLineRunner` de datos iniciales sí se ejecuta. |
+| `Application` | 2 líneas | El método `main`, que arranca Spring Boot. Las pruebas `@SpringBootTest` levantan el contexto sin pasar por `main`; el `CommandLineRunner` de datos iniciales sí se ejecuta y se verifica en `ApplicationTests.InitialCreate`. |
 | `FileServiceImpl` | 1 de 5 ramas del `switch` (80 %) | El compilador genera una rama por defecto para el `switch` sobre el enum `Item` que no se puede alcanzar con los cuatro valores existentes. Las cuatro ramas reales están cubiertas. |
 
 ## Significado

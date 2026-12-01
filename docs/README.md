@@ -6,6 +6,7 @@ Capturas PNG solo donde el informe HTML es claro y útil: JaCoCo, PITest y Check
 
 | Informe | Criterio de la rúbrica | Regenerar |
 |---------|------------------------|-----------|
+| [requisitos.md](requisitos.md) | Todos (R1-R10): alcance, oráculo y requisitos supuestos | — |
 | [cobertura.md](cobertura.md) | Análisis de cobertura | `mvn test` → `target/site/jacoco/index.html` |
 | [mutacion.md](mutacion.md) | Calidad de las pruebas (mutación) | `mvn clean test-compile org.pitest:pitest-maven:mutationCoverage` → `target/pit-reports/index.html` |
 | [spotbugs.md](spotbugs.md) | Unitarias estáticas funcionales | `mvn test` → `target/spotbugsXml.xml` |
@@ -15,7 +16,7 @@ Capturas PNG solo donde el informe HTML es claro y útil: JaCoCo, PITest y Check
 
 ## Alcance
 
-Todo el backend Java: entidades, servicios, `Mapper`, `Item`, `FileServiceImpl`, records de `vo`, `NotFoundException` y controladores (con el servicio simulado). El frontend (plantillas Thymeleaf y JavaScript) queda fuera de alcance; ver [requisitos.md](requisitos.md).
+Todo el backend Java: entidades, servicios, `Mapper`, `Item`, `FileServiceImpl`, records de `vo`, `NotFoundException`, controladores (con el servicio simulado), configuración de seguridad y datos iniciales de `Application`. El frontend (plantillas Thymeleaf y JavaScript) queda fuera de alcance; ver [requisitos.md](requisitos.md).
 
 ## Comandos
 

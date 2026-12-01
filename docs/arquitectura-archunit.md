@@ -21,6 +21,7 @@
 - `MapperArchitectureTest`
 - `ControllerArchitectureTest`
 - `FileServiceArchitectureTest`
+- `SecurityArchitectureTest`
 
 ## Aspectos comprobados (un `@ArchTest` = un aspecto)
 
@@ -44,6 +45,12 @@ Exportación CSV (`FileServiceArchitectureTest`):
 - `FileServiceImpl` vive en `..service.impl..`, implementa `FileService` y usa `Mapper`
 - `FileServiceImpl` no accede a repositorios (usa los servicios)
 - `Item` vive en `..constant..` y no depende de otras capas
+
+Seguridad (`SecurityArchitectureTest`):
+
+- `SecurityConfiguration` vive en `..securityconfig..` y está anotada con `@Configuration`
+- Usa la interfaz `UserService`, no `..service.impl..`, y no accede a repositorios
+- Ninguna otra capa depende de la configuración de seguridad
 
 ## Hallazgo
 

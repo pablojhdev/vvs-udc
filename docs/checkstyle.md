@@ -26,11 +26,11 @@ start target/site/checkstyle.html
 
 ## Resultados
 
-- **3963** avisos en **52** ficheros con avisos; 0 errores (`target/checkstyle-result.xml`, última ejecución de `mvn test`). La cifra cambia según los ficheros incluidos.
-- Reparto por regla: `FileTabCharacter` 1841 y `Indentation` 1700 (**89 %**: tabuladores e indentación del código original), `CustomImportOrder` 286, `LineLength` 95, Javadoc ausente 29 y otros 12.
+- **7174** avisos en **96** de los **118** ficheros analizados; 0 errores (`target/checkstyle-result.xml`, última ejecución de `mvn test`). El alcance son las clases del backend y sus pruebas (`includes` del `pom.xml`).
+- Reparto por regla: `FileTabCharacter` 3529 e `Indentation` 2871 (**89 %**: tabuladores e indentación, el estilo del código original que siguen también la mayoría de pruebas), `CustomImportOrder` 455, `LineLength` 232 y otros.
 - `Book`, `BookServiceImpl` y sus pruebas no generan avisos: se reformatearon a Google Java Style al aplicar la herramienta.
 - No son bugs funcionales: son **deuda de estilo**.
 
 ## Acción derivada
 
-Documentado en la issue [#17](https://github.com/pablojhdcoder/vvs-udc/issues/17): alinear a Google Checks o relajar reglas en una tarea futura.
+Documentado en la issue [#17](https://github.com/pablojhdev/vvs-udc/issues/17): alinear a Google Checks o relajar reglas en una tarea futura.
