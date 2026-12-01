@@ -27,36 +27,31 @@ start target/site/jacoco/index.html
 
 ![Resumen JaCoCo](capturas/jacoco-index.png)
 
+## Qué tipo de cobertura mide JaCoCo
+
+JaCoCo informa de cobertura de **instrucciones** (bytecode), **ramas** (cada salida de `if`/`switch`), **líneas**, **métodos** y complejidad ciclomática. **No** mide cobertura de condiciones (cada término de un `&&`/`||` por separado): una rama cubierta no garantiza que se hayan probado todas las combinaciones de sus condiciones.
+
 ## Resultados
 
-Cobertura **global** (instrucciones del informe HTML): **70%**. El gate formal de la práctica está en Author/Book, no en el global. El paquete `entity` aparece al **100%**.
+Cobertura **global** del backend (`target/site/jacoco/jacoco.csv`, `mvn test`):
 
-| Clase | Líneas | Ramas | Gate |
-|-------|--------|-------|------|
-| Author | 100% | n/a | sí |
-| AuthorServiceImpl | 100% | 100% | sí |
-| Book | 100% | n/a | sí |
-| BookServiceImpl | 100% | 100% | sí |
-| Category | 100% | n/a | — |
-| CategoryServiceImpl | 100% | n/a | — |
-| Publisher | 100% | n/a | — |
-| PublisherServiceImpl | 100% | n/a | — |
-| User | 100% | n/a | — |
-| UserServiceImpl | 100% | 100% | — |
-| Role | 100% | n/a | — |
-| Mapper | 94,4% | n/a | — |
+| Métrica | Cobertura |
+|---------|-----------|
+| Instrucciones | **99,6 %** |
+| Ramas | **97,3 %** |
+| Líneas | **99,3 %** |
+| Métodos | **98,9 %** |
+
+Todas las clases del backend están al 100 % de líneas salvo las tres de la tabla siguiente. Las pruebas `@Tag("bug")` no se ejecutan en `mvn test`, así que no cuentan en estas cifras.
+
+## Justificación de la cobertura inferior al 100 %
+
+| Clase | Qué no se cubre | Por qué |
+|-------|-----------------|---------|
+| `Mapper` | 1 línea (96,4 % instrucciones) | Es el **constructor implícito** de la clase: `Mapper` solo tiene métodos estáticos y no declara constructor privado, así que nunca se instancia. Cubrirlo exigiría un `new Mapper()` sin sentido. |
+| `Application` | 2 líneas | El método `main`, que arranca Spring Boot. Las pruebas `@SpringBootTest` levantan el contexto sin pasar por `main`; el `CommandLineRunner` de datos iniciales sí se ejecuta. |
+| `FileServiceImpl` | 1 de 5 ramas del `switch` (80 %) | El compilador genera una rama por defecto para el `switch` sobre el enum `Item` que no se puede alcanzar con los cuatro valores existentes. Las cuatro ramas reales están cubiertas. |
 
 ## Significado
 
-El 100% en Author/Book indica que **cada línea/rama se ejecutó al menos una vez**, no que no haya bugs. Por eso se combina con particiones, fronteras, jqwik, PITest y SpotBugs.
-
-`Mapper` al 94,4%: una línea residual (camino ya cubierto de forma equivalente por otras propiedades). Fuera del gate; se prioriza mutación y estático sobre el último porcentaje cosmético.
-
-## Justificación de cobertura inferior (fuera de alcance)
-
-| Componente | Motivo |
-|------------|--------|
-| Repositorios Spring Data | Interfaces sin lógica; se ejercitan en `integration/` |
-| Controllers (salvo Category) | Adaptadores finos; patrón cubierto en `CategoryControllerTest` |
-| `FileServiceImpl` / export | Fuera del subconjunto de la práctica |
-| `SecurityConfiguration` / `Item` / `Application` | Configuración o arranque; contexto en `@SpringBootTest` |
+El 100 % indica que **cada línea o rama se ejecutó al menos una vez**, no que no haya bugs: con cobertura casi completa siguen apareciendo los fallos de las pruebas `@Tag("bug")`. Por eso la cobertura se combina con particiones, fronteras, datos aleatorios (jqwik), mutación (PITest) y análisis estático (SpotBugs).

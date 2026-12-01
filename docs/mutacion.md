@@ -8,7 +8,7 @@
 |-------|-------|
 | Plugin | `pitest-maven` + `pitest-junit5-plugin` |
 | Umbral | `mutationThreshold` = **90** |
-| Objetivos | Author, Book, Publisher, User, Role, Mapper y services / tests asociados (`pom.xml`) |
+| Objetivos | todas las clases del backend con lógica propia: entidades, `*ServiceImpl` (incluido `FileServiceImpl`), controladores, `Mapper`, `Item` y `NotFoundException` (`pom.xml`) |
 | Informe HTML | `target/pit-reports/index.html` |
 
 ## Cómo regenerar
@@ -26,12 +26,16 @@ start target/pit-reports/index.html
 
 | Métrica | Valor |
 |---------|-------|
-| Line coverage (clases mutadas) | 220/221 (**99%**) |
-| Mutation score | **97%** (63/65) — supera el umbral 90% |
-| Test strength | 97% |
-| Mutantes vivos | 2 |
+| Line coverage (clases mutadas) | 411/412 (**99 %**) |
+| Mutation score | **99 %** (153/155) — supera el umbral 90 % |
+| Test strength | 99 % |
+| Mutantes vivos | 2 (equivalentes) |
 
-Desglose visible en la captura: `entity` 100% mutación; `service.impl` 94% (2 supervivientes); `util` 100% mutación / 94% líneas.
+Las pruebas `@Tag("bug")` se excluyen (`excludedGroups`): PITest exige que la suite esté en verde antes de mutar.
+
+## Pruebas derivadas de los hallazgos
+
+Al ampliar PITest a los controladores la puntuación bajó al **88 %**: sobrevivían 16 mutantes. Los controladores podían devolver `""` en lugar del nombre de vista sin que ninguna prueba lo notase, y en `CategoryController.updateCategory` no se comprobaba ni el `setId` de la rama con errores ni la delegación en el servicio. Se añadieron las pruebas que faltaban (commit `test(controller): matar los mutantes supervivientes de PITest en los controladores`). Donde la plantilla no existe (frontend, fuera de alcance) solo se exige que se devuelva un nombre de vista.
 
 ## Mutantes vivos
 
@@ -44,4 +48,4 @@ Cuando `size == startItem`, el `else` hace `subList(startItem, startItem)` y tam
 
 ## Acción derivada
 
-Documentado en la issue [#16](https://github.com/pablojhdcoder/vvs-udc/issues/16) (mutante equivalente). No es bug funcional; no se baja el umbral ni se fuerza un test artificial.
+Documentado en la issue [#16](https://github.com/pablojhdcoder/vvs-udc/issues/16) (mutante equivalente).

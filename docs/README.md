@@ -1,6 +1,6 @@
 # Informes de calidad (práctica VVS)
 
-Reflexión exigida por la rúbrica. Los HTML/XML de las herramientas se regeneran en `target/` (no se versionan).
+Reflexión exigida por la rúbrica. Los requisitos de la práctica, el alcance (solo backend) y de dónde sale el comportamiento esperado de las pruebas están en [requisitos.md](requisitos.md). Los HTML/XML de las herramientas se regeneran en `target/` (no se versionan).
 
 Capturas PNG solo donde el informe HTML es claro y útil: JaCoCo, PITest y Checkstyle (`capturas/`). SpotBugs, ArchUnit y JETM se documentan en texto (XML, reglas y clases de test); las issues de GitHub se enlazan desde el informe de SpotBugs.
 
@@ -15,7 +15,7 @@ Capturas PNG solo donde el informe HTML es claro y útil: JaCoCo, PITest y Check
 
 ## Alcance
 
-Unidades de dominio: **Author**, **Book**, **Category**, **Publisher**, **User**/**Role**, **Mapper**, sus `*ServiceImpl`, integración H2 y `CategoryController` como muestra de capa web.
+Todo el backend Java: entidades, servicios, `Mapper`, `Item`, `FileServiceImpl`, records de `vo`, `NotFoundException` y controladores (con el servicio simulado). El frontend (plantillas Thymeleaf y JavaScript) queda fuera de alcance; ver [requisitos.md](requisitos.md).
 
 ## Comandos
 

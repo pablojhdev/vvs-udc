@@ -22,10 +22,14 @@
 
 Operaciones representativas (`findPaginated`, `findAll`, `findAll` + mapper, `loadUserByUsername`) con catálogos de distinto tamaño, a nivel de mock y contra H2. Category mide `findAllCategories` porque su servicio no pagina.
 
-El assert no mira solo que el punto salga en el informe. Exige la media que calcula JETM:
+El assert no mira solo que el punto salga en el informe. Exige la media que calcula JETM. Como el proyecto no tiene requisitos de rendimiento, los umbrales son **requisitos supuestos** (RNF1 y RNF2 de [requisitos.md](requisitos.md)):
 
 - unidad (memoria): media **&lt; 500 ms** (`JetmSupport.UNIDAD_MAX_MS`)
 - integración (H2): media **&lt; 2000 ms** (`JetmSupport.INTEGRACION_MAX_MS`)
+
+## Hallazgo derivado
+
+`AuthorServiceImpl.findPaginated` llama a `findAll()` cuatro veces por página (`BookServiceImpl` guarda la lista en una variable). La prueba `AuthorServiceImplTest.Paginacion.findAllUnaSolaVez` lo detecta y falla (`@Tag("bug")`).
 
 ## Cómo regenerar
 

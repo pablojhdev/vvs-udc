@@ -35,7 +35,23 @@ Ejemplos de mensajes del informe: *“May expose internal representation by retu
 
 ## Pruebas derivadas
 
-En `BookTest` (clases anidadas `ExposeRep` / `ExposeRep2`) se caracteriza el fallo: mutar el set del getter o el pasado al setter altera el estado de `Book`. Author, Publisher y User tienen asserts equivalentes (`assertSame` / mutación del set).
+Cada hallazgo tiene una prueba que comprueba el comportamiento **correcto** y por tanto **falla** mientras el código no se corrija. Llevan `@Tag("bug")` y se ejecutan con `mvn test -Pbugs`:
+
+| Clase | Pruebas (fallan) |
+|-------|------------------|
+| Book | `BookTest.ExposeRep.getAuthors/getCategories/getPublishers`, `BookTest.ExposeRep2.setAuthors/setCategories/setPublishers` |
+| Author | `AuthorTest.SetInterno.getBooksNoExponeElSetInterno`, `setBooksNoRetieneElSetOriginal` |
+| Category | `CategoryTest.getBooksNoExponeElSetInterno`, `setBooksGuardaUnaCopia`, `setBooksNoDependeDelSetOriginal` |
+| Publisher | `PublisherTest.getBooksNoExponeElSetInterno`, `setBooksNoRetieneElSetOriginal` |
+| User | `UserTest.constructorNoRetieneLaColeccionDeRoles`, `setRolesNoRetieneLaColeccionOriginal`, `getRolesNoExponeLaColeccionInterna` |
+
+Las pruebas que no son de bug ya no exigen la misma instancia (`assertSame`) sino el mismo contenido (`assertEquals`), y las transiciones del set de libros de Author se hacen con `Book.addAuthors/removeAuthors` en lugar de mutar el set devuelto por el getter. Así ninguna prueba da por bueno el fallo.
+
+**Cómo se corregiría:** `Book.addX/removeX` hoy sincronizan la relación escribiendo en `x.getBooks()`, es decir, dependen del fallo. La corrección pasa por que los getters devuelvan una vista no modificable (`Collections.unmodifiableSet`), los setters copien el set recibido y `Book` use métodos internos de la otra entidad para mantener la relación bidireccional.
+
+## Análisis de todo el backend
+
+Con el filtro desactivado SpotBugs informa de **26** avisos: los 15 anteriores y 11 `EI_EXPOSE_REP2` en los constructores de los controladores y de `FileServiceImpl`. Estos 11 son **falsos positivos**: los objetos que se guardan son servicios inyectados por Spring (singletons), no colecciones mutables del llamador. Por eso el filtro `spotbugs-include.xml` se limita a las clases de dominio y servicios.
 
 ## Issues derivadas
 
@@ -49,5 +65,5 @@ En `BookTest` (clases anidadas `ExposeRep` / `ExposeRep2`) se caracteriza el fal
 | [#18](https://github.com/pablojhdcoder/vvs-udc/issues/18) | `Publisher#setBooks` |
 | [#21](https://github.com/pablojhdcoder/vvs-udc/issues/21) | `User#getRoles` |
 | [#20](https://github.com/pablojhdcoder/vvs-udc/issues/20) | constructor de `User` / `setRoles` |
-
-Pendientes (resto del equipo): misma familia en **Category**
+| pendiente | `Category#getBooks` |
+| pendiente | `Category#setBooks` |
