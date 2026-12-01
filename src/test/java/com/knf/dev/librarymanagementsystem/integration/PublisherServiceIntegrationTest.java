@@ -12,6 +12,8 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceException;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -205,13 +207,13 @@ class PublisherServiceIntegrationTest {
   }
 
   @Test
-  void testEmptyNamePersists() {
-    Long id = crear("");
-
-    assertAll(
-        "Comprobar que un nombre vacío (frontera inferior) se guarda en la columna",
-        () -> assertEquals("", publisherService.findPublisherById(id).getName())
-    );
+  @Tag("bug")
+  @DisplayName("una editorial con nombre vacío debe rechazarse")
+  void testEmptyNameIsRejected() {
+    assertThrows(RuntimeException.class, () -> {
+      publisherService.createPublisher(new Publisher(""));
+      entityManager.flush();
+    });
   }
 
   @Test
@@ -264,7 +266,9 @@ class PublisherServiceIntegrationTest {
   }
 
   @Test
-  void testPublisherWithBooksCannotBeDeleted() {
+  @Tag("bug")
+  @DisplayName("una editorial con libros debe poder borrarse")
+  void testPublisherWithBooksCanBeDeleted() {
     Book book = new Book("ISBN-PUB-2", "Libro", "SER-2", "descripcion");
     Publisher publisher = new Publisher("Con libros");
     book.addPublishers(publisher);
@@ -272,13 +276,10 @@ class PublisherServiceIntegrationTest {
     recargar();
     Long id = publisher.getId();
 
-    assertAll(
-        "Comprobar que una editorial que tiene libros asociados no se puede borrar",
-        () -> assertThrows(PersistenceException.class, () -> {
-          publisherService.deletePublisher(id);
-          entityManager.flush();
-        })
-    );
+    publisherService.deletePublisher(id);
+    recargar();
+
+    assertThrows(NotFoundException.class, () -> publisherService.findPublisherById(id));
   }
 
   @Test
