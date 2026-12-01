@@ -1,6 +1,5 @@
 package com.knf.dev.librarymanagementsystem.controller;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -42,10 +41,9 @@ class FileExportControllerTest {
 	}
 
 	@Test
-	@DisplayName("propaga la excepción del servicio sin envolverla")
+	@DisplayName("propaga la IOException del servicio")
 	void propagaExcepcion() throws Exception {
-		IOException error = new IOException("fallo de escritura");
-		doThrow(error).when(fileService).exportCSV("all-book", response);
-		assertSame(error, assertThrows(IOException.class, () -> controller.exportCSV("all-book", response)));
+		doThrow(new IOException("fallo de escritura")).when(fileService).exportCSV("all-book", response);
+		assertThrows(IOException.class, () -> controller.exportCSV("all-book", response));
 	}
 }

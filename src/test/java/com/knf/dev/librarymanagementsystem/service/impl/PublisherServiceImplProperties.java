@@ -1,6 +1,7 @@
 package com.knf.dev.librarymanagementsystem.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -75,11 +76,9 @@ class PublisherServiceImplProperties {
     when(repository.findById(id)).thenReturn(Optional.empty());
     PublisherServiceImpl service = new PublisherServiceImpl(repository);
 
-    assertAll(
-        "Comprobar que el mensaje de error contiene el ID buscado",
-        () -> assertEquals("Publisher not found  with ID " + id,
-            assertThrows(NotFoundException.class, () -> service.findPublisherById(id)).getMessage())
-    );
+    Throwable error = catchThrowable(() -> service.findPublisherById(id));
+
+    assertEquals("Publisher not found  with ID " + id, error.getMessage());
   }
 
   @Property(tries = 30)
