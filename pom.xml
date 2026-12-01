@@ -239,6 +239,12 @@
 						<param>com.knf.dev.librarymanagementsystem.entity.Role</param>
 						<param>com.knf.dev.librarymanagementsystem.service.impl.UserServiceImpl</param>
 						<param>com.knf.dev.librarymanagementsystem.util.Mapper</param>
+						<param>com.knf.dev.librarymanagementsystem.entity.Category</param>
+						<param>com.knf.dev.librarymanagementsystem.service.impl.CategoryServiceImpl</param>
+						<param>com.knf.dev.librarymanagementsystem.service.impl.FileServiceImpl</param>
+						<param>com.knf.dev.librarymanagementsystem.controller.*</param>
+						<param>com.knf.dev.librarymanagementsystem.constant.Item</param>
+						<param>com.knf.dev.librarymanagementsystem.exception.NotFoundException</param>
 					</targetClasses>
 					<targetTests>
 						<param>com.knf.dev.librarymanagementsystem.entity.AuthorTest*</param>
@@ -264,6 +270,13 @@
 						<param>com.knf.dev.librarymanagementsystem.quality.PublisherArchitectureTest</param>
 						<param>com.knf.dev.librarymanagementsystem.quality.UserArchitectureTest</param>
 						<param>com.knf.dev.librarymanagementsystem.quality.MapperArchitectureTest</param>
+						<param>com.knf.dev.librarymanagementsystem.entity.CategoryTest*</param>
+						<param>com.knf.dev.librarymanagementsystem.service.impl.CategoryServiceImplTest*</param>
+						<param>com.knf.dev.librarymanagementsystem.service.impl.CategoryServiceImplProperties</param>
+						<param>com.knf.dev.librarymanagementsystem.service.impl.FileServiceImplTest*</param>
+						<param>com.knf.dev.librarymanagementsystem.controller.*Test*</param>
+						<param>com.knf.dev.librarymanagementsystem.constant.ItemTest*</param>
+						<param>com.knf.dev.librarymanagementsystem.exception.NotFoundExceptionTest*</param>
 					</targetTests>
 					<outputFormats>
 						<param>HTML</param>
